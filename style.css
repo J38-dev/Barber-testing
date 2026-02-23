@@ -1,0 +1,51 @@
+:root{
+    --primary:#111;
+    --accent:#d4af37;
+    --text:white;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{background:var(--primary);color:var(--text);overflow-x:hidden;}
+
+nav{
+    position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+    padding:15px 40px;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:10;
+}
+nav .logo{color:var(--accent);font-size:1.8rem;font-weight:bold;}
+nav ul{display:flex;gap:30px;list-style:none;}
+nav ul li a{text-decoration:none;color:var(--text);font-weight:500;transition:0.3s;}
+nav ul li a:hover{color:var(--accent);}
+.burger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+.burger div{width:25px;height:3px;background:white;transition:0.3s;}
+
+.hero{
+    height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.hero h2{font-size:3rem;animation:fadeUp 1.2s ease;}
+.hero p{margin-top:20px;font-size:1.2rem;max-width:600px;}
+.reserve-btn{
+    display:inline-block;padding:18px 40px;background:var(--accent);color:var(--primary);
+    font-weight:bold;text-decoration:none;border-radius:50px;font-size:1.2rem;transition:0.4s;
+    box-shadow:0 5px 20px rgba(212,175,55,0.5);
+}
+.reserve-btn:hover{transform:scale(1.05);box-shadow:0 8px 30px rgba(212,175,55,0.8);}
+
+.section{padding:100px 20px;text-align:center;}
+.dark{background:#0a0a0a;}
+.cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:40px;}
+.card{background:#1a1a1a;padding:30px;border-radius:10px;transition:0.4s;}
+.card:hover{transform:translateY(-10px) scale(1.05);}
+.gallery{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.gallery img{width:300px;border-radius:10px;transition:0.4s;}
+.gallery img:hover{transform:scale(1.1);}
+.cursor-glow{position:fixed;width:200px;height:200px;background:radial-gradient(circle,var(--accent),transparent);pointer-events:none;border-radius:50%;opacity:0.15;transform:translate(-50%,-50%);}
+#hairCanvas{position:fixed;top:0;left:0;z-index:-1;}
+footer{text-align:center;padding:20px;background:#111;color:var(--accent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){
+    nav ul{display:none;flex-direction:column;background:#111;position:absolute;top:60px;right:0;width:200px;padding:20px;border-radius:0 0 10px 10px;}
+    nav ul.active{display:flex;}
+    .burger{display:flex;}
+    .cards{flex-direction:column;}
+    .gallery img{width:90%;}
+}
